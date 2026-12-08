@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0](https://github.com/shelly-nas/shelly-chat/compare/v1.0.0...v1.1.0) (2026-12-08)
+
+
+### Features
+
+* describe images and drawings with a vision model while indexing ([48b2b56](https://github.com/shelly-nas/shelly-chat/commit/48b2b56977fc439273594809a539a2515e483e1a))
+* index tables as tables in PDF, Word, Excel and CSV ([e849693](https://github.com/shelly-nas/shelly-chat/commit/e8496939ab8baa4dd3a650a19cc272c7f4baf6eb))
+
+
+### Build & Deployment
+
+* let NLTK read llama-index's data on the GitHub runner ([397cc67](https://github.com/shelly-nas/shelly-chat/commit/397cc675d13e03388f897f247b26dd421254f644))
+* remove the acceptance environment ([cbcf7f6](https://github.com/shelly-nas/shelly-chat/commit/cbcf7f6839aecea5af9a0890626c7ffd04fcfc55))
+
 ## 1.0.0 (2026-10-14)
 
 
