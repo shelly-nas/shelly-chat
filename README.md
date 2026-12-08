@@ -6,7 +6,6 @@ bronvermelding. De app en de gegevens staan op de Shelly NAS. De taalmodellen dr
 externe AI-dienst, en de NAS hoeft geen GPU te hebben.
 
 - Productie: http://chat.shelly-nas.nl
-- Acceptatie: http://chat-acc.shelly-nas.nl
 - Lokaal: http://localhost:5173
 
 ## Architectuur
@@ -130,7 +129,7 @@ Gemma), in plaats van `/no_think` in de prompt, dat alleen Qwen3 kent.
 
 ### De documentenmap
 
-Op acc en productie ziet de server **de hele NAS**: `/` wordt alleen-lezen in de server gemount, op
+In productie ziet de server **de hele NAS**: `/` wordt alleen-lezen in de server gemount, op
 `/data/documents`. **Een bron is dus gewoon een absoluut pad op de NAS**, zoals
 `/home/Jelle/Documents/Professioneel/JEX/Documenten` (een map, met alles erin) of
 `/volume1/team/renovate.pdf` (één bestand). Bij de bronnen van een index kun je door de NAS bladeren.
@@ -170,16 +169,16 @@ Ollama beantwoordt alleen browserverzoeken van origins die het vertrouwt. Zet de
 
 ```bash
 # macOS (daarna Ollama afsluiten en opnieuw openen)
-launchctl setenv OLLAMA_ORIGINS "http://chat.shelly-nas.nl,http://chat-acc.shelly-nas.nl"
+launchctl setenv OLLAMA_ORIGINS "http://chat.shelly-nas.nl"
 
 # Linux (systemd)
 sudo systemctl edit ollama
 #   [Service]
-#   Environment="OLLAMA_ORIGINS=http://chat.shelly-nas.nl,http://chat-acc.shelly-nas.nl"
+#   Environment="OLLAMA_ORIGINS=http://chat.shelly-nas.nl"
 sudo systemctl restart ollama
 
 # Windows (daarna Ollama afsluiten en opnieuw openen)
-setx OLLAMA_ORIGINS "http://chat.shelly-nas.nl,http://chat-acc.shelly-nas.nl"
+setx OLLAMA_ORIGINS "http://chat.shelly-nas.nl"
 ```
 
 Chrome kan de eerste keer vragen of de pagina "apparaten in je lokale netwerk" mag gebruiken. Sta dat
@@ -253,7 +252,7 @@ host/        CLI-indexer en evaluatie, draaien naast Ollama                     
 |---|---|---|
 | `DB_USER`, `DB_NAME` | GitHub variable | database |
 | `DB_PASSWORD` | GitHub secret | database |
-| `INDEX_TOKEN` | GitHub secret | token om de index en de bronnen te wijzigen, verplicht op acc en prod (`openssl rand -hex 32`) |
+| `INDEX_TOKEN` | GitHub secret | token om de index en de bronnen te wijzigen, verplicht in prod (`openssl rand -hex 32`) |
 | `DOCUMENTS_DIR` | GitHub variable (optioneel) | map op de NAS die de server mag lezen, standaard `/` (de hele NAS) |
 | `LLM_MODEL_NAME` | GitHub variable (optioneel) | standaard chatmodel, standaard `gemma4:latest` |
 | `LLM_SYSTEM_PROMPT` | GitHub variable (optioneel) | standaard-systeemprompt; leeg is de Nederlandse prompt uit `server/app/config.py` |
@@ -271,16 +270,13 @@ de app en de CLI indexeren daarmee, en vragen gebruiken automatisch het model wa
 
 ## Deploy
 
-Volgens de shelly-nas standaarden (`shelly-fundamentals`): elke PR naar `main` gaat naar acc, en het
-mergen van de release-PR van release-please deployt productie. Eenmalig:
+Volgens de shelly-nas standaarden (`shelly-fundamentals`): het mergen van de release-PR van
+release-please deployt productie. Eenmalig:
 
 1. GitHub → *Settings → Secrets and variables → Actions*: variables `REGISTRY_URL`, `REGISTRY_USERNAME`,
    `DB_USER`, `DB_NAME` (en optioneel `DOCUMENTS_DIR`, `LLM_MODEL_NAME`, `LLM_SYSTEM_PROMPT`, `NO_ANSWER_RESPONSE`);
    secrets `REGISTRY_PASSWORD`, `DB_PASSWORD` en `INDEX_TOKEN`.
 2. *Settings → Actions → General*: "Allow GitHub Actions to create and approve pull requests" aanzetten.
-3. Op de NAS: `mkdir -p /volume1/docker/shelly-chat/data/postgres && sudo chown -R 70:70 /volume1/docker/shelly-chat/data/postgres`,
-   en `mkdir -p /volume1/docker/shelly-chat/documents` voor de demodata op acc.
+3. Op de NAS: `mkdir -p /volume1/docker/shelly-chat/data/postgres && sudo chown -R 70:70 /volume1/docker/shelly-chat/data/postgres`.
 4. Na de eerste deploy: open **Indexen**, vul het `INDEX_TOKEN` in, maak een index, voeg de bronnen
-   toe en klik op **Index bijwerken**. De database op acc wordt bij elke deploy opnieuw opgebouwd. Op
-   acc staat daarom al een index "Alle documenten" klaar met `/volume1/docker/shelly-chat/documents` als bron (demodata);
-   je hoeft daar alleen op **Alle indexen bijwerken** te klikken.
+   toe en klik op **Index bijwerken**.

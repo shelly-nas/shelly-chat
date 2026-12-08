@@ -1,6 +1,6 @@
 // The sources of one index: folders or files in the documents folder, with a
 // browser to pick them. The NAS stores them relative to the documents folder;
-// when that is an absolute path on the NAS (on acc and prod it is /, the whole
+// when that is an absolute path on the NAS (in prod it is /, the whole
 // file system), they are shown and typed as absolute paths.
 import AddIcon from "@mui/icons-material/Add";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";

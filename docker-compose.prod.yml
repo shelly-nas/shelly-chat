@@ -60,8 +60,7 @@ services:
       # whole NAS), so an index source can be any path, like /home/Jelle/Documenten.
       DOCUMENTS_DIR: ${DOCUMENTS_DIR:-/}
     volumes:
-      # The documents to index, read-only. Acc and production read the same
-      # folder; acc only ever reads it, its index is rebuilt on every deploy.
+      # The documents to index, read-only.
       # The server only lists supported documents, browsing needs INDEX_TOKEN,
       # and /api/files serves only documents that are in an index.
       - ${DOCUMENTS_DIR:-/}:/data/documents:ro

@@ -102,10 +102,6 @@ jobs:
       # then a known release, and a rollback is redeploying an earlier one.
       # Pending database migrations are applied by the server as it starts.
       image_tag: ${{ needs.release.outputs.version }}
-      # Once the commit on acc is part of this release, acc is torn down and
-      # its images and data cleaned up. A pull request still under review
-      # stays on acc.
-      acc_directory: /volume1/docker/shelly-chat-acc
     secrets:
       registry_username: ${{ vars.REGISTRY_USERNAME }}
       registry_password: ${{ secrets.REGISTRY_PASSWORD }}

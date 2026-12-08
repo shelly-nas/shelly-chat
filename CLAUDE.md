@@ -11,11 +11,8 @@ Is de plugin niet geladen, dan gelden in elk geval deze regels:
 - **Lokaal:** `docker-compose.yml` bouwt vanuit de broncode. **Productie:** `docker-compose.prod.yml`
   gebruikt alleen images met een gepinde `IMAGE_TAG`, achter Traefik op `shelly-network`, op
   `chat.shelly-nas.nl`.
-- **Acc:** elke PR naar `main` wordt gedeployd naar `chat-acc.shelly-nas.nl` via
-  `docker-compose.acc.yml` en `.github/workflows/acc.yml`, met een verse database met demodata.
-  Houd `docker-compose.acc.yml` gelijk aan prod, op namen en host na.
 - **Geheimen** staan alleen in `.env` (niet in git) en in GitHub-secrets. Een nieuwe env-variabele
-  komt in `docker-compose.prod.yml` én `docker-compose.acc.yml`, in `env_file_content` van `deploy.yml` én `acc.yml`, en in `.env.example`.
+  komt in `docker-compose.prod.yml`, in `env_file_content` van `deploy.yml`, en in `.env.example`.
 - **Schemawijzigingen:** vóór 1.0.0 in `database/init.sql`. Daarna als idempotente, additieve
   migratie `server/migrations/NNN_*.sql`, en `init.sql` wordt meegewerkt.
 
@@ -81,7 +78,7 @@ standaard uit `config.py`/de omgeving. Ze komen via `GET /api/config` bij de bro
 gedeelde instelling komt in `SETTINGS` in `settings.py` én in `FIELDS` in `client/src/pages/SettingsPage.tsx`.
 Instellingen van één browser (Ollama, model, denken uit) staan in `client/src/lib/settings.ts`.
 
-De server leest documenten uit `DOCUMENTS_DIR`, alleen-lezen gemount op `/data/documents`. Op acc en prod is dat `/`,
+De server leest documenten uit `DOCUMENTS_DIR`, alleen-lezen gemount op `/data/documents`. Op prod is dat `/`,
 de hele NAS: in de UI zijn bronnen absolute paden. Opgeslagen bronnen en `file_path`s zijn altijd relatief aan die
 map; ga voor elk pad door `app/files.py` (`normalize` zet een absoluut pad om, `resolve` weigert paden buiten de map).
 Omdat de server de hele NAS ziet: bladeren vraagt het token, `/api/files` serveert alleen geïndexeerde documenten,

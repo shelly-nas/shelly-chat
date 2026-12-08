@@ -1,13 +1,11 @@
--- Demo data for local use and acc only; never part of the database image.
+-- Demo data for local use only; never part of the database image.
 -- Skips itself when there are conversations already.
 --
 -- There is no demo index: embeddings depend on the model on the machine that
 -- runs Ollama. Click Indexeren on the Index screen to fill it.
 
--- Acc rebuilds its database on every deploy: start with one index over the
--- documents folder of the deploy, so indexing is one click there. On acc the
--- server sees the whole NAS (/); locally that folder does not exist, so add
--- ./documents itself (the empty path) as a source there.
+-- Start with one example index. Its source is a folder on the NAS, which does
+-- not exist locally: add ./documents itself (the empty path) as a source there.
 INSERT INTO indexes (name) VALUES ('Alle documenten') ON CONFLICT (name) DO NOTHING;
 INSERT INTO index_sources (index_id, path)
 SELECT id, 'volume1/docker/shelly-chat/documents' FROM indexes WHERE name = 'Alle documenten'
@@ -35,7 +33,7 @@ BEGIN
         E'De vraag wordt in je browser omgezet naar een embedding door **Ollama op je eigen computer**. '
         'De NAS zoekt daarmee de best passende stukken uit de geïndexeerde documenten, '
         'en Ollama schrijft daarna het antwoord.\n\n'
-        'Dit gesprek is demodata en staat alleen lokaal en op acc.',
+        'Dit gesprek is demodata en staat alleen lokaal.',
         'demo',
         1200,
         now() - interval '1 hour' + interval '2 seconds'

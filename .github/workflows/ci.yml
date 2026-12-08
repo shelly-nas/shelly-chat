@@ -99,7 +99,7 @@ jobs:
       - name: Re-run the seed (must be idempotent)
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/seed.sql
 
-      # The demo seed runs on every acc deploy; it has to apply cleanly too.
+      # The demo seed runs on every fresh local database; it has to apply cleanly too.
       - name: Apply the demo seed twice
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/seed-demo.sql

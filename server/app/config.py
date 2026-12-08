@@ -25,11 +25,11 @@ DB_NAME = os.getenv("DB_NAME", "chat")
 
 # Bearer token the indexer has to send to change the index. Empty means the
 # index endpoints are open, which is only acceptable locally; the production
-# and acc compose files refuse to start without it.
+# compose file refuses to start without it.
 INDEX_TOKEN = os.getenv("INDEX_TOKEN", "")
 
 # The documents folder: where the server finds the files to index, mounted
-# read-only. DOCUMENTS_DIR is the same folder as the NAS sees it (/ on acc and
+# read-only. DOCUMENTS_DIR is the same folder as the NAS sees it (/ in
 # prod). When it is absolute, sources are shown and may be typed as absolute
 # paths on the NAS (see app/files.py).
 DOCUMENTS_ROOT = os.getenv("DOCUMENTS_ROOT", "/data/documents")

@@ -53,7 +53,7 @@ de CLI dus alles als ongewijzigd, en andersom.
 
 | Variabele | Standaard | Betekenis |
 |---|---|---|
-| `SHELLY_CHAT_URL` | `http://localhost:3000` | De shelly-chat-server: prod `http://chat.shelly-nas.nl`, acc `http://chat-acc.shelly-nas.nl` |
+| `SHELLY_CHAT_URL` | `http://localhost:3000` | De shelly-chat-server: prod `http://chat.shelly-nas.nl` |
 | `INDEX_TOKEN` | leeg | Gelijk aan `INDEX_TOKEN` op de NAS |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama op deze computer |
 | `LLM_THINK` | `false` | `rag.py` en de evaluatie: laat het model eerst nadenken (in de app: "Denken uitzetten" uit) |
