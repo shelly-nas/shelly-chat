@@ -14,7 +14,7 @@ services:
     # Eigen image: het schema zit erin gebakken, omdat de deploy alleen dit
     # compose-bestand naar de host kopieert en een bind mount naar
     # ./database/ daar niet bestaat.
-    image: ${REGISTRY}/shelly-chat-db:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een versie, niet latest}
+    image: ${REGISTRY}/shelly-chat-db:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een commit, niet latest}
     container_name: shelly-chat-db
     restart: always
     environment:
@@ -37,7 +37,7 @@ services:
       start_period: 10s
 
   server:
-    image: ${REGISTRY}/shelly-chat-server:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een versie, niet latest}
+    image: ${REGISTRY}/shelly-chat-server:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een commit, niet latest}
     container_name: shelly-chat-server
     restart: always
     environment:
@@ -48,6 +48,9 @@ services:
       DB_NAME: ${DB_NAME:-chat}
       SERVER_PORT: 3000
       TZ: ${TZ:-Europe/Amsterdam}
+      # The release (1.2.3) the deploy writes into .env, else the commit;
+      # GET /api/health reports it and the app shows it in the menu.
+      APP_VERSION: ${APP_VERSION:-${IMAGE_TAG}}
       # The indexer on the Ollama machine authenticates with this token.
       INDEX_TOKEN: ${INDEX_TOKEN:?INDEX_TOKEN is verplicht}
       # Defaults the browser uses when it talks to Ollama.
@@ -92,7 +95,7 @@ services:
       - "traefik.http.services.chat-api.loadbalancer.server.port=3000"
 
   client:
-    image: ${REGISTRY}/shelly-chat-client:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een versie, niet latest}
+    image: ${REGISTRY}/shelly-chat-client:${IMAGE_TAG:?IMAGE_TAG is verplicht - zet een commit, niet latest}
     container_name: shelly-chat-client
     restart: always
     environment:

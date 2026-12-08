@@ -283,13 +283,13 @@ de app en de CLI indexeren daarmee, en vragen gebruiken automatisch het model wa
 
 ## Deploy
 
-Volgens de shelly-nas standaarden (`shelly-fundamentals`): het mergen van de release-PR van
-release-please deployt productie. Eenmalig:
+Volgens de shelly-nas standaarden (`shelly-fundamentals`): elke push naar `main` deployt direct naar
+productie en is een release (`vX.Y.Z`, afgeleid uit de Conventional Commits sinds de vorige tag).
+De versie staat onderaan het menu. Eenmalig:
 
 1. GitHub → *Settings → Secrets and variables → Actions*: variables `REGISTRY_URL`, `REGISTRY_USERNAME`,
    `DB_USER`, `DB_NAME` (en optioneel `DOCUMENTS_DIR`, `LLM_MODEL_NAME`, `LLM_SYSTEM_PROMPT`, `NO_ANSWER_RESPONSE`);
    secrets `REGISTRY_PASSWORD`, `DB_PASSWORD` en `INDEX_TOKEN`.
-2. *Settings → Actions → General*: "Allow GitHub Actions to create and approve pull requests" aanzetten.
-3. Op de NAS: `mkdir -p /volume1/docker/shelly-chat/data/postgres && sudo chown -R 70:70 /volume1/docker/shelly-chat/data/postgres`.
-4. Na de eerste deploy: open **Indexen**, vul het `INDEX_TOKEN` in, maak een index, voeg de bronnen
+2. Op de NAS: `mkdir -p /volume1/docker/shelly-chat/data/postgres && sudo chown -R 70:70 /volume1/docker/shelly-chat/data/postgres`.
+3. Na de eerste deploy: open **Indexen**, vul het `INDEX_TOKEN` in, maak een index, voeg de bronnen
    toe en klik op **Index bijwerken**.

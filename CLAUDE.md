@@ -18,15 +18,16 @@ Is de plugin niet geladen, dan gelden in elk geval deze regels:
 
 ## Commitberichten
 
-Versiebeheer is automatisch: release-please leidt de volgende versie af uit de commitberichten op
-`main`. **Elke commit is daarom een Conventional Commit.**
+Versiebeheer is automatisch: elke push naar `main` is een release, en `release-version.yml` uit
+shared-workflows leidt de versie af uit de commitberichten sinds de vorige tag. De app toont de versie
+onderaan het menu (uit `GET /api/health`). **Elke commit is daarom een Conventional Commit.**
 
 | Prefix | Bump |
 |---|---|
 | `fix:` | patch |
 | `feat:` | minor |
 | `feat!:` / `BREAKING CHANGE:` in de body | major |
-| `perf:` `refactor:` `docs:` `test:` `ci:` `build:` `chore:` | geen |
+| al het andere (`perf:` `refactor:` `docs:` `test:` `ci:` `build:` `chore:`) | patch |
 
 Eén logische wijziging per commit. De samenvatting in de gebiedende wijs en met een kleine letter.
 Pas nooit handmatig een versienummer aan.

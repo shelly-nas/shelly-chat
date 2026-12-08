@@ -41,6 +41,7 @@ import { useColorMode } from "../colorMode";
 import { api } from "../lib/api";
 import type { ConversationSummary } from "../lib/types";
 import OllamaStatus from "./OllamaStatus";
+import AppVersion from "./AppVersion";
 
 const SIDEBAR_WIDTH = 248;
 
@@ -264,6 +265,7 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
           </IconButton>
           </Tooltip>
         </Stack>
+        <AppVersion />
       </Stack>
     </Box>
   );
