@@ -69,6 +69,13 @@ jobs:
       - run: pip install -r requirements.txt
         working-directory: server
 
+      # llama-index-core ships its NLTK data (stopwords, punkt) in the package.
+      # NLTK 3.10.4+ refuses to read data from a directory other accounts can
+      # write to, and the runner's Python is group-writable. In the server
+      # image pip installs as root with mode 755, so only CI needs this.
+      - name: Make the NLTK data private to the runner
+        run: chmod -R go-w "$(python -c 'import llama_index.core, os; print(os.path.join(os.path.dirname(llama_index.core.__file__), "_static"))')"
+
       # Numbers must be unique. Two branches each adding 001_ merge cleanly in
       # git and then collide in production, where one is recorded as applied and
       # the other silently never runs.
