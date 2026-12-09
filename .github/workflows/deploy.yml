@@ -76,9 +76,15 @@ jobs:
     secrets:
       registry_password: ${{ secrets.REGISTRY_PASSWORD }}
 
+  # The tests (ci.yml). The deploy waits for them, so a commit whose tests
+  # fail never reaches production. They run next to the image builds.
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
   deploy:
     name: Deploy to Production
-    needs: [version, build-server, build-client, build-db]
+    needs: [ci, version, build-server, build-client, build-db]
     uses: shelly-nas/shared-workflows/.github/workflows/deploy-production.yml@main
     with:
       registry: ${{ vars.REGISTRY_URL }}

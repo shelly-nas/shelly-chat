@@ -8,13 +8,20 @@ name: CI
 # the vector extension, which postgres:16-alpine lacks. Keep its version in
 # step with PGVECTOR_VERSION in database/Dockerfile.
 on:
+  # main is tested by deploy.yml, which calls this workflow and only deploys
+  # once it passes; every other branch is tested on its own push.
   push:
+    branches-ignore:
+      - main
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 # A newer push to the same branch supersedes the run in progress.
+# Called from the deploy, github.workflow is the deploy's name, so a manual
+# CI run never cancels the CI of a deploy.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
